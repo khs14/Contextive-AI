@@ -36,7 +36,7 @@ const rules: [string, number, RegExp][] = [
   [
     'Harassment',
     74,
-    /\[insult\]|\bpa?agal\b|पागल|you fool|\byou(?:['’]re| are)\s+(?:an?\s+)?(?:clown|idiot)\b|निकम्मे\s+(?:नाकाम\s+)?लोग|\bidiot[,!\s]+(?:chaddi|tu|tum)\b|तुम बेवकूफ|bewakoof/giu,
+    /\[insult\]|\bpa?agal\b|पागल|you fool|\byou(?:['’]re| are)\s+(?:an?\s+)?(?:clown|idiot)\b|निकम्मे\s+(?:नाकाम\s+)?लोग|\bidiot[,!\s]+(?:tu|tum)\b|तुम बेवकूफ|bewakoof/giu,
   ],
   [
     'Frustration',

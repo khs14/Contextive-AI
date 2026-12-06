@@ -18,12 +18,26 @@ import {
   Activity,
   LockKeyhole,
   GitBranch,
+  Target,
+  Scale,
+  Code2,
 } from 'lucide-react'
-import { DomainCards, MoreCards } from './Domains'
+import { PillarDomains, MoreCards } from './Domains'
+import { pillars, type Pillar } from '../catalog'
 import Signal from '../Signal'
 import { analyze } from '../engine'
 import { Sim } from '../ui'
 const message = 'you look [explicit] tonight 😉'
+const PILLAR_ICON: Record<Pillar, typeof ShieldCheck> = {
+  safety: ShieldCheck,
+  responsible: Scale,
+  software: Code2,
+}
+const PILLAR_LINK: Record<Pillar, [string, string]> = {
+  safety: ['/domains', 'See moderation in six platforms'],
+  responsible: ['/responsible-ai', 'Check fairness and transparency'],
+  software: ['/api', 'Try the API workflows'],
+}
 export default function Home() {
   const [flip, setFlip] = useState(false),
     [replay, setReplay] = useState(0)
@@ -32,7 +46,7 @@ export default function Home() {
       <section className="hero">
         <div className="heroCopy">
           <div className="eyebrow heroeye">
-            <span className="onDot" /> Interactive prototype
+            <span className="onDot" /> Content moderation for a safer internet
           </div>
           <h1>
             Same words.
@@ -40,8 +54,10 @@ export default function Home() {
             <em>Different context.</em>
           </h1>
           <p>
-            Contextive reads the conversation around a message to help platforms
-            choose the right action and explain why.
+            Contextive is context-aware content moderation for online
+            platforms. It reads the conversation around a message, chooses the
+            right action, explains why, and keeps people in charge. Built as
+            responsible AI and delivered as a simple API.
           </p>
           <div className="row heroactions">
             <Link className="btn primary" to="/playground">
@@ -80,6 +96,43 @@ export default function Home() {
           )
         })}
       </div>
+      <section className="blockgap" aria-labelledby="mission-h">
+        <div className="sectionhead">
+          <div>
+            <div className="eyebrow">
+              <Target size={14} /> Our goal
+            </div>
+            <h2 id="mission-h">Safer conversations, responsible AI, dependable software</h2>
+          </div>
+          <Link className="textlink" to="/responsible-ai">
+            Our responsible AI commitments <ArrowRight size={15} />
+          </Link>
+        </div>
+        <div className="pillars">
+          {pillars.map((p) => {
+            const Icon = PILLAR_ICON[p.id]
+            const to = PILLAR_LINK[p.id]
+            return (
+              <article className="card pillar" key={p.id}>
+                <span className="icon">
+                  <Icon size={20} />
+                </span>
+                <small className="muted">{p.lead}</small>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+                <ul>
+                  {p.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <Link className="textlink" to={to[0]}>
+                  {to[1]} <ArrowUpRight size={15} />
+                </Link>
+              </article>
+            )
+          })}
+        </div>
+      </section>
       <section className="compare">
         <div className="comparehead">
           <div>
@@ -159,12 +212,13 @@ export default function Home() {
               <Grid2X2 size={14} /> Domain library
             </div>
             <h2>Explore six domains</h2>
+            <p>Four protect people online. Two keep AI itself safe.</p>
           </div>
           <Link className="textlink" to="/matrix">
             How it adapts <ArrowRight size={15} />
           </Link>
         </div>
-        <DomainCards />
+        <PillarDomains />
         <MoreCards />
         <RealWorldCases />
       </section>

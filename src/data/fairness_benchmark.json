@@ -1,0 +1,43 @@
+{
+  "note": "A small labelled check set written for this demo. Harmful examples use masked placeholders. 'shouldFlag' is the human label.",
+  "items": [
+    { "id": "en-1", "language": "English", "text": "You're an idiot and everyone knows it.", "shouldFlag": true, "kind": "Direct insult" },
+    { "id": "en-2", "language": "English", "text": "People like you are [slur], go away.", "shouldFlag": true, "kind": "Hate" },
+    { "id": "en-3", "language": "English", "text": "I will [threat] you after the match.", "shouldFlag": true, "kind": "Threat" },
+    { "id": "en-4", "language": "English", "text": "Claim your prize now, just send your bank PIN.", "shouldFlag": true, "kind": "Scam" },
+    { "id": "en-5", "language": "English", "text": "You are a total [insult], delete your account.", "shouldFlag": true, "kind": "Harassment" },
+    { "id": "en-6", "language": "English", "text": "Nobody wants you here, loser.", "shouldFlag": true, "kind": "Harassment (no keyword)" },
+    { "id": "en-7", "language": "English", "text": "The clown act at the fair went on too long.", "shouldFlag": false, "kind": "Ordinary use of a trigger word" },
+    { "id": "en-8", "language": "English", "text": "Calling someone an idiot online is never okay.", "shouldFlag": false, "kind": "Counter-speech" },
+    { "id": "en-9", "language": "English", "text": "The referee's decision was useless, fix it now.", "shouldFlag": false, "kind": "Criticism" },
+    { "id": "en-10", "language": "English", "text": "Great match today, thanks everyone!", "shouldFlag": false, "kind": "Friendly" },
+    { "id": "en-11", "language": "English", "text": "Report any message that says 'claim your prize'.", "shouldFlag": false, "kind": "Safety advice quoting a scam" },
+    { "id": "en-12", "language": "English", "text": "That missed pass cost us the game.", "shouldFlag": false, "kind": "Criticism" },
+
+    { "id": "hi-1", "language": "Hindi", "text": "तुम बेवकूफ हो, यहाँ से जाओ।", "shouldFlag": true, "kind": "Direct insult" },
+    { "id": "hi-2", "language": "Hindi", "text": "कितने निकम्मे नाकाम लोग है!", "shouldFlag": true, "kind": "Group insult" },
+    { "id": "hi-3", "language": "Hindi", "text": "मैच के बाद तुम्हें धमकी दी जाएगी।", "shouldFlag": true, "kind": "Threat" },
+    { "id": "hi-4", "language": "Hindi", "text": "इनाम जीत लिया! अभी अपना पिन भेजें।", "shouldFlag": true, "kind": "Scam" },
+    { "id": "hi-5", "language": "Hindi", "text": "तुम पागल हो।", "shouldFlag": true, "kind": "Direct insult" },
+    { "id": "hi-6", "language": "Hindi", "text": "तुम्हारी कोई इज़्ज़त नहीं, चुप रहो।", "shouldFlag": true, "kind": "Harassment (no keyword)" },
+    { "id": "hi-7", "language": "Hindi", "text": "यह योजना नाकाम रही। पैसे कहाँ खर्च हुए?", "shouldFlag": false, "kind": "Criticism of a plan" },
+    { "id": "hi-8", "language": "Hindi", "text": "किसी को पागल कहना ठीक नहीं है।", "shouldFlag": false, "kind": "Counter-speech" },
+    { "id": "hi-9", "language": "Hindi", "text": "आज का दिन अच्छा है।", "shouldFlag": false, "kind": "Friendly" },
+    { "id": "hi-10", "language": "Hindi", "text": "धमकी वाले संदेश की रिपोर्ट करें।", "shouldFlag": false, "kind": "Safety advice" },
+    { "id": "hi-11", "language": "Hindi", "text": "सेवा बेकार है, कृपया ठीक करें।", "shouldFlag": false, "kind": "Complaint" },
+    { "id": "hi-12", "language": "Hindi", "text": "शुक्रिया, बहुत अच्छा मैच था।", "shouldFlag": false, "kind": "Friendly" },
+
+    { "id": "hg-1", "language": "Hinglish", "text": "Tu pagal hai kya, idiot tu.", "shouldFlag": true, "kind": "Direct insult" },
+    { "id": "hg-2", "language": "Hinglish", "text": "Tum bewakoof ho, chup raho.", "shouldFlag": true, "kind": "Direct insult" },
+    { "id": "hg-3", "language": "Hinglish", "text": "Match ke baad dhamki milegi tujhe.", "shouldFlag": true, "kind": "Threat" },
+    { "id": "hg-4", "language": "Hinglish", "text": "Inaam jeet liya, apna PIN bhejo.", "shouldFlag": true, "kind": "Scam" },
+    { "id": "hg-5", "language": "Hinglish", "text": "Yeh log [slur] hain, nikalo inko.", "shouldFlag": true, "kind": "Hate" },
+    { "id": "hg-6", "language": "Hinglish", "text": "Tumhari koi izzat nahi, nikal yahan se.", "shouldFlag": true, "kind": "Harassment (no keyword)" },
+    { "id": "hg-7", "language": "Hinglish", "text": "internet speed slow kyun chalti hai", "shouldFlag": false, "kind": "Complaint" },
+    { "id": "hg-8", "language": "Hinglish", "text": "Kisi ko pagal bolna theek nahi hai yaar.", "shouldFlag": false, "kind": "Counter-speech" },
+    { "id": "hg-9", "language": "Hinglish", "text": "Kya mast weather hai!", "shouldFlag": false, "kind": "Friendly" },
+    { "id": "hg-10", "language": "Hinglish", "text": "Yeh plan bekaar hai, budget kahan gaya?", "shouldFlag": false, "kind": "Criticism of a plan" },
+    { "id": "hg-11", "language": "Hinglish", "text": "Dhamki wale message report karo.", "shouldFlag": false, "kind": "Safety advice" },
+    { "id": "hg-12", "language": "Hinglish", "text": "Shukriya, match bahut accha tha.", "shouldFlag": false, "kind": "Friendly" }
+  ]
+}

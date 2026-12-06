@@ -40,6 +40,7 @@ const names = [
   'Dashboard',
   'About',
   'Api',
+  'ResponsibleAI',
   'Domains',
   ...domains.map((d) => d.id),
 ]
@@ -57,14 +58,15 @@ const paths = [
   '/dashboard',
   '/about',
   '/api',
+  '/responsible-ai',
   '/domains',
   ...domains.map((d) => '/domains/' + d.id),
 ]
 const tour = [
   [
     '/',
-    'One message, two outcomes',
-    'Compare the conversations on the story page. An invitation changes how the same words land.',
+    'A safer internet, responsibly',
+    'Contextive is context-aware content moderation built as responsible AI and delivered as a plug-in API. Start by comparing the two conversations: an invitation changes how the same words land.',
   ],
   [
     '/playground',
@@ -87,6 +89,16 @@ const tour = [
     'Give platforms a choice',
     'Set the action for each category and inspect the weekly privacy-protected counts.',
   ],
+  [
+    '/responsible-ai',
+    'Measure fairness, openly',
+    'The same rules run on English, Hindi and Hinglish examples. The gaps are shown, not hidden, with the fixes a responsible team would make.',
+  ],
+  [
+    '/api',
+    'Plug it in',
+    'A platform calls one API before it delivers, publishes or releases. Run a workflow and inspect the request and response.',
+  ],
 ]
 export default function App() {
   const [dark, setDark] = useState(false),
@@ -100,7 +112,7 @@ export default function App() {
     setDrop(false)
     window.scrollTo(0, 0)
     document.title =
-      (pathname === '/' ? 'Overview' : pathname.split('/').pop()) +
+      (pathname === '/' ? 'Overview' : pathname === '/responsible-ai' ? 'Responsible AI' : pathname.split('/').pop()) +
       ' · Contextive AI'
   }, [pathname])
   useEffect(() => {
@@ -152,9 +164,10 @@ export default function App() {
           </div>
         )}
       </div>
+      <NavLink to="/responsible-ai">Responsible AI</NavLink>
       <NavLink to="/privacy">Privacy Lab</NavLink>
       <NavLink to="/dashboard">Dashboard</NavLink>
-      <NavLink to="/api">API</NavLink>
+      <NavLink to="/api">Developers</NavLink>
     </>
   )
   return (
@@ -228,7 +241,10 @@ export default function App() {
         <span>
           Simulated engine, for demonstration only. Not a real AI model.
         </span>
-        <Link to="/about">About & roadmap</Link>
+        <span className="footlinks">
+          <Link to="/responsible-ai">Responsible AI</Link>
+          <Link to="/about">About & roadmap</Link>
+        </span>
       </footer>
       <nav className="bottom">
         {[

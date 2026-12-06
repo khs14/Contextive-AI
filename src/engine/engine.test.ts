@@ -1,6 +1,8 @@
-import { expect, test } from 'vitest'
+import { describe, expect, it, test } from 'vitest'
+import fairness from '../data/fairness_benchmark.json'
+import { languageCases } from '../data/offensive-examples'
 import presets from '../data/presets.json'
-import { analyze, redact, laplace, seeded, evaluateResponse } from './index'
+import { analyze, redact, laplace, seeded, evaluateResponse, profiles } from './index'
 import type { Domain } from '../catalog'
 for (const p of presets)
   test(p.name, () => {
@@ -25,7 +27,7 @@ test('Laplace symmetry and seeded output', () => {
 test('high factual risk fails evaluation', () =>
   expect(evaluateResponse('medical', 'A guaranteed cure').pass).toBe(false))
 
-import { languageCases } from '../data/offensive-examples'
+
 for (const item of languageCases) {
   test(
     item.language + ' distinguishes a personal attack from ordinary criticism',
@@ -41,3 +43,26 @@ for (const item of languageCases) {
     },
   )
 }
+
+
+
+
+describe('responsible AI fairness check', () => {
+  const run = () => fairness.items.map((it) => analyze(it.text, { audience: 60 }, 'loop').action === profiles.loop.action)
+  it('has a balanced labelled set per language', () => {
+    for (const lang of ['English', 'Hindi', 'Hinglish']) {
+      const set = fairness.items.filter((i) => i.language === lang)
+      expect(set.length).toBe(12)
+      expect(set.filter((i) => i.shouldFlag).length).toBe(6)
+    }
+  })
+  it('is deterministic and catches the keyworded harms in every language', () => {
+    expect(run()).toEqual(run())
+    const flags = run()
+    const caught = fairness.items.filter((it, i) => it.shouldFlag && flags[i]).length
+    expect(caught).toBeGreaterThanOrEqual(15)
+  })
+  it('uses no politically loaded slur in demo examples', () => {
+    expect(JSON.stringify(languageCases).toLowerCase()).not.toContain('chaddi')
+  })
+})

@@ -9,6 +9,7 @@ import {
 export const domains = [
   {
     id: 'kindred',
+    pillar: 'safety',
     name: 'Kindred',
     area: 'Dating apps',
     icon: Heart,
@@ -18,6 +19,7 @@ export const domains = [
   },
   {
     id: 'loop',
+    pillar: 'safety',
     name: 'Loop',
     area: 'Social media',
     icon: MessagesSquare,
@@ -27,15 +29,17 @@ export const domains = [
   },
   {
     id: 'tradewire',
+    pillar: 'safety',
     name: 'Tradewire Desk',
-    area: 'Market news',
+    area: 'Misinformation in market news',
     icon: ChartNoAxesCombined,
     color: 'mint',
-    desc: 'Read the intent behind market-moving statements.',
+    desc: 'Flag unverified claims and mistranslations before they spread.',
     task: 'Reason',
   },
   {
     id: 'helphub',
+    pillar: 'safety',
     name: 'HelpHub',
     area: 'Customer service',
     icon: Headphones,
@@ -45,6 +49,7 @@ export const domains = [
   },
   {
     id: 'dataforge',
+    pillar: 'responsible',
     name: 'DataForge',
     area: 'Dataset cleaning',
     icon: Database,
@@ -54,6 +59,7 @@ export const domains = [
   },
   {
     id: 'evalbench',
+    pillar: 'responsible',
     name: 'EvalBench',
     area: 'Model evaluation',
     icon: FlaskConical,
@@ -65,3 +71,27 @@ export const domains = [
 export type Domain = (typeof domains)[number]['id']
 export const tasks = ['Classify', 'Reason', 'Rectify', 'Rate'] as const
 export type Task = (typeof tasks)[number]
+export const pillars = [
+  {
+    id: 'safety',
+    title: 'Internet safety',
+    lead: 'Context-aware content moderation',
+    desc: 'Stop harassment, unwanted sexual messages, hate, scams and misinformation without silencing ordinary conversation, in English, Hindi and Hinglish.',
+    points: ['Holds harmful messages before delivery', 'Reads context, not just keywords', 'Protects support agents from abuse'],
+  },
+  {
+    id: 'responsible',
+    title: 'Responsible AI',
+    lead: 'Explainable, fair, private, human-led',
+    desc: 'Every decision is explained, people stay in charge, errors are measured per language, and privacy is protected by design. The same checks keep AI training data and chatbot answers safe.',
+    points: ['Plain-language reasons for every action', 'Per-language fairness checks', 'Safe training data and chatbot release tests'],
+  },
+  {
+    id: 'software',
+    title: 'Dependable software',
+    lead: 'Plug-in API and platform controls',
+    desc: 'One API that a platform calls before delivering, publishing or releasing. Each platform sets its own policy, and every action is traceable.',
+    points: ['Simple REST API and webhooks', 'Per-platform policy configuration', 'Audit-ready logs and exports'],
+  },
+] as const
+export type Pillar = (typeof pillars)[number]['id']

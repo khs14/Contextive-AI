@@ -1,12 +1,12 @@
 import { RealWorldCases } from '../RealWorldCases'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Shield, Grid2X2 } from 'lucide-react'
-import { domains } from '../catalog'
+import { ArrowUpRight, Shield, Grid2X2, ShieldCheck, Scale } from 'lucide-react'
+import { domains, type Pillar } from '../catalog'
 import { Title } from '../ui'
-export function DomainCards() {
+export function DomainCards({ pillar }: { pillar?: Pillar }) {
   return (
-    <div className="domains">
-      {domains.map((d) => (
+    <div className={'domains' + (pillar === 'safety' ? ' four' : '')}>
+      {domains.filter((d) => !pillar || d.pillar === pillar).map((d) => (
         <Link className="card domaincard" key={d.id} to={'/domains/' + d.id}>
           <div className="spread">
             <span className={'icon ' + d.color}>
@@ -23,6 +23,22 @@ export function DomainCards() {
         </Link>
       ))}
     </div>
+  )
+}
+export function PillarDomains() {
+  return (
+    <>
+      <div className="pillargroup">
+        <h3><ShieldCheck size={18} /> Internet safety · content moderation</h3>
+        <p>Protect people on dating apps, social feeds, market news and support desks.</p>
+        <DomainCards pillar="safety" />
+      </div>
+      <div className="pillargroup">
+        <h3><Scale size={18} /> Responsible AI · safe data and safe models</h3>
+        <p>Use the same checks to clean AI training data and test chatbot answers before release.</p>
+        <DomainCards pillar="responsible" />
+      </div>
+    </>
   )
 }
 export function MoreCards() {
@@ -65,9 +81,9 @@ export default function Domains() {
       <Title
         tag="Domain library"
         title="Six domains, one engine."
-        sub="Choose a fictional platform to try its decisions, controls, and human review tools."
+        sub="Choose a fictional platform to try its decisions, controls, and human review tools. Four keep people safe online. Two keep AI itself safe."
       />
-      <DomainCards />
+      <PillarDomains />
       <MoreCards />
       <RealWorldCases />
     </>

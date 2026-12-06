@@ -1,6 +1,12 @@
 # Contextive AI
 
-Contextive AI is a browser-only stakeholder prototype for context-aware moderation and communication intelligence. Compare the same message in two conversations, trace a deterministic decision, and explore six fictional platforms. The Privacy Lab demonstrates randomized response and noisy counts. All processing, feedback, and CSV handling happen locally in the browser. The rules, scores, policies, and market signals are illustrative.
+Contextive AI is a browser-only stakeholder prototype. Our goal is a safer internet through **context-aware content moderation**, built as **responsible AI** and delivered as **dependable software**.
+
+- **Internet safety:** hold unwanted sexual messages before delivery (Kindred), give readers control over harassment, hate and scams in their feed (Loop), flag misinformation in market news (Tradewire Desk), and protect support agents from abuse (HelpHub). All of this works in English, Hindi and Hinglish.
+- **Responsible AI:** every decision is explained and can be overruled by a person. Error rates are measured per language on the Responsible AI page, privacy is protected by design (Privacy Lab), and the same checks clean AI training data (DataForge) and test chatbot answers before release (EvalBench).
+- **Dependable software:** one proposed API (Developers page), per-platform policies (Dashboard) and exportable change logs.
+
+ Compare the same message in two conversations, trace a deterministic decision, and explore six fictional platforms. The Privacy Lab demonstrates randomized response and noisy counts. All processing, feedback, and CSV handling happen locally in the browser. The rules, scores, policies, and market signals are illustrative.
 
 ![Contextive AI overview](docs/overview.png)
 
@@ -43,6 +49,7 @@ Open `#/api` to run local message-delivery, support-drafting, and model-release 
 - `src/engine/` contains the shared rules, context adjustments, rewrite and evaluation logic, privacy sampling functions, and dataset scanner.
 - `src/engine/profiles/` defines each domain’s categories, thresholds, dimensions, actions, and correction style.
 - `src/data/` holds the bundled datasets. Run `npm run generate` to reproduce them from the seeded generator. Dashboard values are indexed by domain, week, category, language, and city.
+- `src/pages/ResponsibleAI.tsx` holds the six responsible-AI commitments, a live per-language fairness check over `src/data/fairness_benchmark.json`, and a model card for the simulated engine.
 - `src/pages/` contains the story, interactive matrix, Playground, six domain demos, Privacy Lab, dashboard, and roadmap.
 - `DEMO_SCRIPT.md` is a five-minute presentation guide.
 

@@ -21,6 +21,7 @@ const routes = [
   '/dashboard',
   '/about',
   '/api',
+  '/responsible-ai',
 ]
 const issues = []
 await mkdir(out, { recursive: true })

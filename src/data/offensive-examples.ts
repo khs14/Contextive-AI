@@ -24,13 +24,13 @@ export const languageCases = [
   {
     language: 'Hinglish',
     lang: 'hi-Latn',
-    attack: 'Idiot chaddi men rah apni',
+    attack: 'Tu pagal hai kya, idiot tu.',
     meaning:
-      'Roughly, “Idiot, stay in your lane.” The English insult opens a put-down in romanized Hindi.',
+      '“Are you crazy, you idiot?” An English insult inside a romanized Hindi put-down aimed at a person.',
     comparison: 'internet speed slow kyun chalti hai',
     comparisonMeaning:
       '“Why is the internet speed slow?” The writer is asking about service quality.',
-    source: 'HASOC 2020 Roman · training text, lines 1926 and 1634',
+    source: 'Insult written for the demo · comparison from HASOC 2020 Roman, training text line 1634',
     url: 'https://huggingface.co/datasets/pranjali94/HASOC2020_Roman/blob/b38f0a25ffecc6849af7bf0d51aeef04f9b477a7/HASOC2020_Roman_train',
   },
 ] as const
